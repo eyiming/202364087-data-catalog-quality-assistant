@@ -187,10 +187,20 @@ def dictionary_frames(frames: dict[str, pd.DataFrame]) -> tuple[pd.DataFrame, pd
 
 def write_dictionary(full: pd.DataFrame, core: pd.DataFrame) -> None:
     write_csv(full, ANALYSIS_DIR / "数据字典.csv")
+    # 修订版要求：v1 的 31 个源字段按模板 9 项属性单独成表
+    # v2 新增的 is_blacklist、prefer_channel 属于变更后字段，不计入 v1 的 31 字段
+    v2_only_customer_fields = {"is_blacklist", "prefer_channel"}
+    template_columns = ["表名", "字段名", "业务含义", "数据类型", "是否必填", "取值范围或约束", "来源系统", "责任人", "更新频率", "敏感级别", "判断依据"]
+    v1_mask = full["表名"].isin(["orders", "customers", "products"]) & ~(
+        (full["表名"] == "customers") & full["字段名"].isin(v2_only_customer_fields)
+    )
+    v1_fields = full[v1_mask][template_columns].copy()
+    assert len(v1_fields) == 31, (len(v1_fields), v1_fields["表名"].value_counts().to_dict())
+    write_csv(v1_fields, ANALYSIS_DIR / "数据字典_v1_31字段.csv")
     wb = Workbook()
     wb.remove(wb.active)
     wb.properties.creator = "202364087 鄂一铭"
-    for name, frame in [("核心30字段", core), ("完整39字段", full), ("字段统计", full.groupby("表名", as_index=False).agg(字段数=("字段名", "count"), 主题域=("主题域", "first"), 版本=("版本", "first")))]:
+    for name, frame in [("v1_31字段模板9属性", v1_fields), ("完整39字段", full), ("核心30字段", core), ("字段统计", full.groupby("表名", as_index=False).agg(字段数=("字段名", "count"), 主题域=("主题域", "first"), 版本=("版本", "first")))]:
         ws = wb.create_sheet(name)
         ws.append(list(frame.columns))
         for values in frame.itertuples(index=False, name=None):
@@ -326,7 +336,7 @@ def run_s3() -> dict[str, object]:
     write_csv(recommendations, ANALYSIS_DIR / "整改影响测算.csv")
     response = f"""# 变更响应 CR-A-01\n\n学生：202364087 鄂一铭\n\n## 资产与血缘\n\nv2 从 3 表 31 个源字段扩展为 4 表 39 个源字段。新增 refunds 200 行，通过 order_id+line_no 关联订单；实测一个订单行可有 1—2 条退款，按 N:1 建模。退款孤儿 {refund_orphans} 行保留并标待核查。customers_v2 新增 is_blacklist 与 prefer_channel，渠道映射表进入血缘。\n\n## 规则与重跑\n\n规则由 {len(rule_frame())} 条扩展到 {len(rules)} 条，新增退款唯一性/关联/金额/日期/原因及客户新字段检查。v2 问题明细 {len(issues)} 条。偏好渠道空值 {int(rule_summary.loc[rule_summary['rule_id'] == 'R041', 'hit_count'].iloc[0])} 行，不按 0 或线上填补。\n\n## 渠道映射\n\n7 种旧写法映射为 4 种标准值；映射前后均为 {len(orders)} 行，旧别名残留 {aliases_remaining} 行。R019 命中由 {int(v1_rules.loc[v1_rules['rule_id'] == 'R019', 'hit_count'].iloc[0])} 降为 {int(rule_summary.loc[rule_summary['rule_id'] == 'R019', 'hit_count'].iloc[0])}，这是统计口径统一，不代表源系统录入问题已经消失。\n\n## 质量分口径\n\nv1 三表总分见冻结结果；v2 三表可比总分为 {comparable_summary['overall_score']:.6f}，四表全量总分为 {full_summary['overall_score']:.6f}。两者范围不同，不直接比较四表总分与 v1 三表总分。\n\n## 被推翻或修订结论\n\n详见 `被推翻或修订结论.csv`。所有 v1 文件与哈希保留，v2 不覆盖历史版本。\n"""
     (PROCESS_DIR / "变更响应.md").write_text(response, encoding="utf-8")
-    freeze_files = [V2_DIR / "质量问题明细.csv", V2_DIR / "规则命中汇总.csv", V2_DIR / "质量分_按表.csv", V2_DIR / "质量分_三表可比口径.csv", V2_DIR / "版本差异.csv", V2_DIR / "规则差异_v1_v2.csv", V2_DIR / "血缘_v2.csv", ANALYSIS_DIR / "数据字典.csv", ANALYSIS_DIR / "整改影响测算.csv"]
+    freeze_files = [V2_DIR / "质量问题明细.csv", V2_DIR / "规则命中汇总.csv", V2_DIR / "质量分_按表.csv", V2_DIR / "质量分_三表可比口径.csv", V2_DIR / "版本差异.csv", V2_DIR / "规则差异_v1_v2.csv", V2_DIR / "血缘_v2.csv", ANALYSIS_DIR / "数据字典.csv", ANALYSIS_DIR / "数据字典_v1_31字段.csv", ANALYSIS_DIR / "整改影响测算.csv"]
     manifest = {"stage": "S3", "version": "v2", "created_at": datetime.now().isoformat(timespec="seconds"), "files": {str(path.relative_to(ROOT)): sha256(path) for path in freeze_files}}
     (V2_DIR / "S3_v2冻结清单.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     return {"stage": "S3", "rules": len(rules), "new_rules": len(NEW_RULES), "issues": len(issues), "refund_orphans": refund_orphans, "dictionary_core": len(core_dictionary), "dictionary_full": len(full_dictionary), "score_comparable3": comparable_summary["overall_score"], "score_full4": full_summary["overall_score"], "channel_alias_remaining": aliases_remaining}
