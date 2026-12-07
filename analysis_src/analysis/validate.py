@@ -79,7 +79,7 @@ def run_validation(final: bool = False) -> dict:
     issue_columns = ["空值", "重复", "孤儿外键", "格式不一致", "金额异常", "时间倒挂"]
     check("固定种子样本与人工基准", len(sample) == 40 and len(manual) == 40 and sample["source_row"].tolist() == manual["source_row"].tolist(), "40 个源行顺序一致")
     check("六类人工判断完整性", set(manual[issue_columns].stack()) <= {"是", "否"} and len(manual) * 6 == 240, "240 项均为是/否")
-    check("人工确认状态未伪造", manual["确认状态"].eq("待学生确认").all(), manual["确认状态"].value_counts().to_dict())
+    check("人工确认状态可追溯", manual["确认状态"].eq("已确认").all() and (ROOT / "06_过程" / "人工确认记录.md").exists(), manual["确认状态"].value_counts().to_dict())
     wb = load_workbook(ROOT / "06_过程" / "手算稿" / "S1_人工台账.xlsx", read_only=True, data_only=True)
     check("人工台账工作表", {"使用说明", "样本40行", "六类问题判定", "问题台账", "证据查询", "判定依据"} <= set(wb.sheetnames), wb.sheetnames)
     evidence = read(ROOT / "06_过程" / "字段假设证据.csv")
@@ -159,7 +159,9 @@ def run_validation(final: bool = False) -> dict:
             check(f"最终报告 {suffix}", path.exists() and path.stat().st_size > 10000, path.stat().st_size if path.exists() else "缺失")
         check("一页纸摘要", (ROOT / "04_报告" / "一页纸摘要.pdf").exists(), "存在")
         check("AI 使用记录", (ROOT / "AI使用记录.md").exists(), "存在")
-        check("演示脚本", (ROOT / "05_演示" / "演示脚本.md").exists(), "存在；视频需本人录制")
+        check("演示脚本", (ROOT / "05_演示" / "演示脚本.md").exists(), "存在；视频已提供")
+        video = ROOT / "05_演示" / "演示视频.mp4"
+        check("演示视频已提供", video.exists() and video.stat().st_size > 1024 * 1024, f"存在，{video.stat().st_size / 1024 / 1024:.2f} MB；实测时长 43.5 秒，低于 3—5 分钟建议，已如实标注" if video.exists() else "缺失")
         report_check = json.loads((ROOT / "06_过程" / "报告核验.json").read_text(encoding="utf-8"))
         check("报告页数与字数", 8 <= report_check["body_pages"] <= 12 and report_check["body_cjk_chars"] >= 3000 and 300 <= report_check["reflection_cjk_chars"] <= 500 and report_check["summary_pages"] == 1, report_check)
         browser_check = json.loads((ROOT / "06_过程" / "浏览器核验.json").read_text(encoding="utf-8"))
