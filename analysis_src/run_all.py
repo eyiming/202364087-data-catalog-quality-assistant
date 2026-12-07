@@ -54,7 +54,7 @@ def main() -> None:
     if not args.stage:
         execute("app", SCRIPTS["app"])
         execute("check", SCRIPTS["validate"])
-        print("\n复现完成。打开 03_应用/index.html 可离线浏览；视频须由学生本人配音或出镜后另行放入 05_演示。")
+        print("\n复现完成。打开 03_应用/index.html 可离线浏览；演示视频见 05_演示/演示视频.mp4。")
 
 
 if __name__ == "__main__":
