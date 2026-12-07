@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="企业数据资产目录与质量巡检助手的独立合成功能演示">
+  <title>数脉 · 数据资产目录与质量巡检助手</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <div class="demo-notice" role="note">
+    <span class="notice-dot" aria-hidden="true"></span>
+    <strong>独立合成数据，仅用于功能演示</strong>
+    <span class="notice-extra">不连接、不读取任何真实业务数据</span>
+  </div>
+
+  <svg class="svg-sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+      <symbol id="i-catalog" viewBox="0 0 24 24"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H11v18H6.5A2.5 2.5 0 0 0 4 22V4.5ZM20 4.5A2.5 2.5 0 0 0 17.5 2H13v18h4.5A2.5 2.5 0 0 1 20 22V4.5Z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V6l-8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+      <symbol id="i-lineage" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="2"/><rect x="15" y="15" width="6" height="6" rx="2"/><rect x="15" y="3" width="6" height="6" rx="2"/><path d="M9 6h6M6 9v6a3 3 0 0 0 3 3h6"/></symbol>
+      <symbol id="i-diff" viewBox="0 0 24 24"><path d="M8 3 4 7l4 4M4 7h11a5 5 0 0 1 5 5M16 21l4-4-4-4M20 17H9a5 5 0 0 1-5-5"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 8l4 4-4 4M8 12h10"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol>
+    </defs>
+  </svg>
+
+  <section id="login-view" class="login-view" aria-labelledby="login-title">
+    <div class="login-brand-panel">
+      <div class="brand brand--light">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>数脉</b><small>DATA PULSE</small></span>
+      </div>
+      <div class="login-story">
+        <p class="eyebrow eyebrow--light">DATA ASSET OBSERVATORY</p>
+        <h1>让每一项数据资产<br>都<span>清晰可见</span></h1>
+        <p>从目录检索到质量定位，再到版本血缘，<br>用一条完整链路理解数据的健康状态。</p>
+        <div class="login-feature-grid">
+          <div><b>21</b><span>合成字段资产</span></div>
+          <div><b>10</b><span>内置质量规则</span></div>
+          <div><b>V2</b><span>可追溯血缘版本</span></div>
+        </div>
+      </div>
+      <div class="brand-panel-foot"><span></span> 期末题目 A · 公开功能演示</div>
+      <div class="orb orb-one" aria-hidden="true"></div>
+      <div class="orb orb-two" aria-hidden="true"></div>
+    </div>
+
+    <div class="login-form-panel">
+      <div class="login-box">
+        <div class="mobile-login-brand brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><b>数脉</b><small>DATA PULSE</small></span>
+        </div>
+        <p class="eyebrow">DEMO WORKSPACE</p>
+        <h2 id="login-title">欢迎进入演示工作区</h2>
+        <p class="login-lead">使用指定演示账号，探索数据资产目录与质量巡检能力。</p>
+        <form id="login-form" novalidate>
+          <div class="form-field">
+            <label for="username">演示账号</label>
+            <input id="username" name="username" type="text" inputmode="numeric" autocomplete="username" placeholder="请输入演示账号" required>
+          </div>
+          <div class="form-field">
+            <label for="password">演示密码</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" placeholder="请输入演示密码" required>
+              <button id="toggle-password" class="text-button" type="button" aria-label="显示密码" aria-pressed="false">显示</button>
+            </div>
+          </div>
+          <div id="login-error" class="form-error" role="alert" aria-live="polite"></div>
+          <button id="login-submit" class="button button--primary button--full" type="submit">
+            <span>进入演示</span><svg class="icon"><use href="#i-arrow"/></svg>
+          </button>
+        </form>
+        <div class="security-note">
+          <svg class="icon"><use href="#i-shield"/></svg>
+          <div><strong>本地摘要校验</strong><p>密码仅与 SHA-256 摘要比对；不支持 WebCrypto 时使用等价 SHA-256 本地实现。</p></div>
+        </div>
+        <p class="auth-disclaimer">课程演示入口，不构成真实身份认证或权限系统</p>
+      </div>
+      <p class="login-copyright">独立静态演示 · 无外部服务依赖</p>
+    </div>
+  </section>
+
+  <div id="app-view" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="主导航">
+      <div class="brand brand--light sidebar-brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><b>数脉</b><small>DATA PULSE</small></span>
+        <button id="close-menu" class="icon-button sidebar-close" type="button" aria-label="关闭导航"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="workspace-label"><span>演示工作区</span><b>目录版本 V2.0</b></div>
+      <nav class="main-nav">
+        <p>工作台</p>
+        <a href="#overview" data-route="overview"><svg class="icon"><use href="#i-overview"/></svg><span>质量概览</span></a>
+        <p>资产管理</p>
+        <a href="#catalog" data-route="catalog"><svg class="icon"><use href="#i-catalog"/></svg><span>资产目录</span></a>
+        <a href="#dictionary" data-route="dictionary"><svg class="icon"><use href="#i-book"/></svg><span>数据字典</span></a>
+        <a href="#quality" data-route="quality"><svg class="icon"><use href="#i-shield"/></svg><span>质量巡检</span><em id="nav-issue-count">4</em></a>
+        <p>演进追踪</p>
+        <a href="#lineage" data-route="lineage"><svg class="icon"><use href="#i-lineage"/></svg><span>血缘视图</span><small>V2</small></a>
+        <a href="#changes" data-route="changes"><svg class="icon"><use href="#i-diff"/></svg><span>版本差异</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="sidebar-status"><span></span><div><b>本地演示已就绪</b><small>合成快照 · 2026-12-07</small></div></div>
+        <button id="logout-button" class="logout-button" type="button"><svg class="icon"><use href="#i-logout"/></svg>退出演示</button>
+      </div>
+    </aside>
+    <button id="menu-overlay" class="menu-overlay" type="button" aria-label="关闭导航" hidden></button>
+
+    <div class="app-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-menu" class="icon-button menu-button" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button>
+          <div><p>企业数据资产目录与质量巡检助手</p><span id="breadcrumb">工作台 / 质量概览</span></div>
+        </div>
+        <div class="topbar-right">
+          <span class="snapshot-badge"><span></span>快照已更新</span>
+          <div class="user-badge"><span>演</span><div><b>演示用户</b><small>202364087</small></div></div>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1">
+        <section class="page" data-page="overview" aria-labelledby="overview-title">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <p class="eyebrow">DATA QUALITY OBSERVATORY · V2.0</p>
+              <h1 id="overview-title">数据资产，<span>一屏尽览。</span></h1>
+              <p>以独立合成快照演示资产盘点、质量巡检与问题下钻，快速理解数据资产全貌。</p>
+              <div class="hero-actions">
+                <a class="button button--primary" href="#quality">查看质量问题<svg class="icon"><use href="#i-arrow"/></svg></a>
+                <a class="button button--ghost" href="#catalog">浏览资产目录</a>
+              </div>
+            </div>
+            <div class="hero-score" aria-label="规则通过率">
+              <div id="rule-score-ring" class="score-ring"><div><b id="rule-score">60<small>%</small></b><span>规则通过率</span></div></div>
+              <p><span class="status-dot status-dot--ok"></span>本次巡检已完成</p>
+              <small>演示批次 DEMO-SCAN-20261207</small>
+            </div>
+          </div>
+
+          <div id="overview-metrics" class="metric-grid"></div>
+
+          <div class="dashboard-grid">
+            <article class="panel quality-distribution">
+              <div class="panel-heading"><div><p class="eyebrow">RULE INSPECTION</p><h2>巡检结果分布</h2></div><a href="#quality" class="section-link">全部规则<svg class="icon"><use href="#i-arrow"/></svg></a></div>
+              <div class="inspection-body">
+                <div id="inspection-donut" class="donut-chart"><div><b id="donut-total">10</b><span>规则总数</span></div></div>
+                <div id="inspection-legend" class="chart-legend"></div>
+              </div>
+              <div class="scan-meta"><svg class="icon"><use href="#i-clock"/></svg>最近巡检：2026-12-07 09:30 <span>全量扫描</span></div>
+            </article>
+            <article class="panel domain-health">
+              <div class="panel-heading"><div><p class="eyebrow">DOMAIN HEALTH</p><h2>主题域质量表现</h2></div><span class="subtle-label">按规则通过率</span></div>
+              <div id="domain-bars" class="domain-bars"></div>
+            </article>
+          </div>
+
+          <article class="panel recent-issues">
+            <div class="panel-heading"><div><p class="eyebrow">ACTION REQUIRED</p><h2>待关注问题</h2></div><a href="#quality" class="section-link">进入问题清单<svg class="icon"><use href="#i-arrow"/></svg></a></div>
+            <div id="overview-issue-list" class="compact-issue-list"></div>
+          </article>
+        </section>
+
+        <section class="page" data-page="catalog" aria-labelledby="catalog-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">ASSET CATALOG</p><h1 id="catalog-title">数据资产目录</h1><p>按主题域组织表与字段，快速找到所需的数据定义。</p></div>
+            <span class="version-pill">当前版本 <b>V2.0</b></span>
+          </div>
+          <div id="domain-cards" class="domain-card-grid"></div>
+          <div class="toolbar panel">
+            <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">搜索资产</span><input id="catalog-search" type="search" placeholder="搜索主题域、表名、字段或描述"></label>
+            <label class="select-box"><span class="sr-only">筛选主题域</span><select id="catalog-domain"><option value="all">全部主题域</option></select></label>
+            <label class="select-box"><span class="sr-only">筛选数据分层</span><select id="catalog-layer"><option value="all">全部数据分层</option><option value="DWD">DWD</option><option value="DIM">DIM</option><option value="ADS">ADS</option></select></label>
+            <span id="catalog-result-count" class="result-count" aria-live="polite"></span>
+          </div>
+          <div id="catalog-list" class="asset-list"></div>
+          <div id="catalog-empty" class="empty-state panel" hidden><svg class="icon"><use href="#i-search"/></svg><h2>没有匹配的资产</h2><p>请尝试更换关键词或清除筛选条件。</p><button id="reset-catalog" class="button button--ghost" type="button">清除筛选</button></div>
+        </section>
+
+        <section class="page" data-page="dictionary" aria-labelledby="dictionary-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">DATA DICTIONARY</p><h1 id="dictionary-title">数据字典</h1><p>统一查看字段类型、业务含义、约束与质量状态。</p></div>
+            <span class="version-pill">定义快照 <b>2026-12-07</b></span>
+          </div>
+          <div class="toolbar panel">
+            <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">搜索字段</span><input id="dictionary-search" type="search" placeholder="搜索字段名称或业务含义"></label>
+            <label class="select-box"><span class="sr-only">选择数据表</span><select id="dictionary-table"></select></label>
+            <span id="dictionary-result-count" class="result-count" aria-live="polite"></span>
+          </div>
+          <article class="panel dictionary-panel">
+            <div id="dictionary-table-meta" class="dictionary-table-meta"></div>
+            <div class="table-scroll">
+              <table class="data-table dictionary-table">
+                <thead><tr><th>字段名称</th><th>数据类型</th><th>约束</th><th>业务含义</th><th>质量状态</th></tr></thead>
+                <tbody id="dictionary-body"></tbody>
+              </table>
+            </div>
+            <div id="dictionary-empty" class="inline-empty" hidden>当前表中没有匹配的字段，请调整搜索词。</div>
+          </article>
+        </section>
+
+        <section class="page" data-page="quality" aria-labelledby="quality-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">QUALITY INSPECTION</p><h1 id="quality-title">质量规则与巡检</h1><p>从规则结果下钻到具体字段，让问题可发现、可解释、可定位。</p></div>
+            <span class="version-pill"><span class="status-dot status-dot--ok"></span>巡检完成 <b>09:30</b></span>
+          </div>
+          <div id="quality-metrics" class="metric-grid metric-grid--compact"></div>
+          <article class="panel rules-panel">
+            <div class="panel-heading"><div><p class="eyebrow">RULE LIBRARY</p><h2>质量规则</h2></div><span class="subtle-label">演示批次 DEMO-SCAN-20261207</span></div>
+            <div class="inline-filters">
+              <label class="search-box"><svg class="icon"><use href="#i-search"/></svg><span class="sr-only">搜索规则</span><input id="rule-search" type="search" placeholder="搜索规则编号、名称或定位字段"></label>
+              <label class="select-box"><span class="sr-only">筛选规则状态</span><select id="rule-status"><option value="all">全部状态</option><option value="passed">通过</option><option value="failed">异常</option></select></label>
+              <label class="select-box"><span class="sr-only">筛选质量维度</span><select id="rule-dimension"><option value="all">全部维度</option></select></label>
+              <span id="rule-result-count" class="result-count"></span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table rules-table">
+                <thead><tr><th>规则</th><th>质量维度</th><th>检测对象</th><th>扫描行数</th><th>异常数</th><th>结果</th></tr></thead>
+                <tbody id="rules-body"></tbody>
+              </table>
+            </div>
+            <div id="rules-empty" class="inline-empty" hidden>没有符合条件的质量规则。</div>
+          </article>
+          <article id="issues-panel" class="panel issues-panel">
+            <div class="panel-heading"><div><p class="eyebrow">ISSUE DETAILS</p><h2>问题明细</h2><p>以下为合成异常的分组明细，样本标识同样为虚构内容。</p></div><div class="segmented" role="group" aria-label="问题处理状态"><button class="active" type="button" data-issue-status="all">全部</button><button type="button" data-issue-status="待处理">待处理</button><button type="button" data-issue-status="处理中">处理中</button></div></div>
+            <div id="issue-list" class="issue-list"></div>
+            <div id="issues-empty" class="inline-empty" hidden>当前处理状态下没有问题。</div>
+          </article>
+        </section>
+
+        <section class="page" data-page="lineage" aria-labelledby="lineage-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">DATA LINEAGE · VERSION 2</p><h1 id="lineage-title">V2 数据血缘</h1><p>沿输入源、数据表到应用端，查看合成数据的流向与加工关系。</p></div>
+            <span class="version-pill">血缘版本 <b>V2.0</b></span>
+          </div>
+          <article class="panel lineage-panel">
+            <div class="lineage-toolbar">
+              <div class="lineage-legend"><span><i class="legend-source"></i>输入源</span><span><i class="legend-table"></i>数据表</span><span><i class="legend-new"></i>V2 新增</span><span><i class="legend-output"></i>数据应用</span></div>
+              <span>点击节点查看说明</span>
+            </div>
+            <div class="lineage-scroll">
+              <svg id="lineage-svg" class="lineage-svg" viewBox="0 0 1120 580" role="img" aria-labelledby="lineage-svg-title lineage-svg-desc">
+                <title id="lineage-svg-title">V2 数据资产血缘图</title>
+                <desc id="lineage-svg-desc">订单、客户、商品与退款四个合成输入源，经过五张数据表，形成渠道日汇总和经营分析看板。退款链路为 V2 新增。</desc>
+                <defs>
+                  <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5c7f7b"/></marker>
+                  <filter id="node-shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#153c38" flood-opacity=".08"/></filter>
+                </defs>
+                <g class="lineage-edges" fill="none" stroke-width="2">
+                  <path d="M242 92 C310 92 310 92 378 92" marker-end="url(#arrow-teal)"/>
+                  <path d="M242 222 C310 222 310 222 378 222" marker-end="url(#arrow-teal)"/>
+                  <path d="M242 352 C310 352 310 352 378 352" marker-end="url(#arrow-teal)"/>
+                  <path class="edge-new" d="M242 482 C310 482 310 482 378 482" marker-end="url(#arrow-teal)"/>
+                  <path d="M465 182 L465 132" marker-end="url(#arrow-teal)"/>
+                  <path class="edge-new" d="M722 482 C760 482 760 450 760 420 L760 155 C760 120 755 112 722 112" marker-end="url(#arrow-teal)"/>
+                  <path d="M722 92 C775 92 770 170 824 170" marker-end="url(#arrow-teal)"/>
+                  <path d="M722 352 C780 352 770 205 824 196" marker-end="url(#arrow-teal)"/>
+                  <path d="M998 182 C1030 182 1025 182 1042 182" marker-end="url(#arrow-teal)"/>
+                </g>
+                <g class="lineage-node source-node" tabindex="0" role="button" data-node="src_order" transform="translate(62 52)"><rect width="180" height="80" rx="12"/><text class="node-kicker" x="18" y="25">输入源 · 合成</text><text class="node-title" x="18" y="51">订单接入</text><text class="node-code" x="18" y="69">src_order_stream</text></g>
+                <g class="lineage-node source-node" tabindex="0" role="button" data-node="src_customer" transform="translate(62 182)"><rect width="180" height="80" rx="12"/><text class="node-kicker" x="18" y="25">输入源 · 合成</text><text class="node-title" x="18" y="51">客户主数据</text><text class="node-code" x="18" y="69">src_customer_master</text></g>
+                <g class="lineage-node source-node" tabindex="0" role="button" data-node="src_product" transform="translate(62 312)"><rect width="180" height="80" rx="12"/><text class="node-kicker" x="18" y="25">输入源 · 合成</text><text class="node-title" x="18" y="51">商品资料</text><text class="node-code" x="18" y="69">src_product_master</text></g>
+                <g class="lineage-node source-node new-node" tabindex="0" role="button" data-node="src_refund" transform="translate(62 442)"><rect width="180" height="80" rx="12"/><text class="node-kicker" x="18" y="25">V2 新增输入源</text><text class="node-title" x="18" y="51">退款接入</text><text class="node-code" x="18" y="69">src_refund_stream</text></g>
+                <g class="lineage-node table-node" tabindex="0" role="button" data-node="t_order" transform="translate(378 52)"><rect width="344" height="80" rx="12"/><text class="node-kicker" x="18" y="25">交易域 · DWD</text><text class="node-title" x="18" y="51">订单事实表</text><text class="node-code" x="172" y="50">t_order</text><text class="node-meta" x="18" y="69">5 个字段 · 12,800 行</text></g>
+                <g class="lineage-node table-node" tabindex="0" role="button" data-node="d_customer" transform="translate(378 182)"><rect width="174" height="80" rx="12"/><text class="node-kicker" x="18" y="25">客户域 · DIM</text><text class="node-title" x="18" y="51">客户主档表</text><text class="node-code" x="18" y="69">d_customer</text></g>
+                <g class="lineage-node table-node" tabindex="0" role="button" data-node="d_product" transform="translate(378 312)"><rect width="344" height="80" rx="12"/><text class="node-kicker" x="18" y="25">商品域 · DIM</text><text class="node-title" x="18" y="51">商品主档表</text><text class="node-code" x="172" y="50">d_product</text><text class="node-meta" x="18" y="69">4 个字段 · 860 行</text></g>
+                <g class="lineage-node table-node new-node" tabindex="0" role="button" data-node="t_refund" transform="translate(378 442)"><rect width="344" height="80" rx="12"/><text class="node-kicker" x="18" y="25">V2 新增 · 交易域 · DWD</text><text class="node-title" x="18" y="51">退款事实表</text><text class="node-code" x="172" y="50">t_refund</text><text class="node-meta" x="18" y="69">4 个字段 · 1,860 行</text></g>
+                <g class="lineage-node table-node aggregate-node" tabindex="0" role="button" data-node="a_channel_daily" transform="translate(824 140)"><rect width="174" height="86" rx="12"/><text class="node-kicker" x="18" y="25">运营域 · ADS</text><text class="node-title" x="18" y="51">渠道日汇总表</text><text class="node-code" x="18" y="70">a_channel_daily</text></g>
+                <g class="lineage-node output-node" tabindex="0" role="button" data-node="app_dashboard" transform="translate(1042 140)"><rect width="64" height="86" rx="12"/><text class="node-kicker" x="32" y="25" text-anchor="middle">应用</text><text class="node-title node-title--vertical" x="32" y="48" text-anchor="middle">经营看板</text></g>
+                <text class="lineage-caption" x="62" y="558">说明：血缘关系仅用于展示 V2 结构，不代表真实系统或真实加工任务。</text>
+              </svg>
+            </div>
+            <div id="lineage-detail" class="lineage-detail" aria-live="polite"><span class="lineage-detail-icon"><svg class="icon"><use href="#i-lineage"/></svg></span><div><b>选择一个血缘节点</b><p>点击或聚焦后按 Enter，可查看该节点的角色与上下游关系。</p></div></div>
+          </article>
+        </section>
+
+        <section class="page" data-page="changes" aria-labelledby="changes-title" hidden>
+          <div class="page-heading">
+            <div><p class="eyebrow">VERSION COMPARISON</p><h1 id="changes-title">V1 / V2 版本差异</h1><p>对比两个独立合成目录快照，理解资产、规则与血缘的结构演进。</p></div>
+            <span class="version-pill">对比基线 <b>V1.0 → V2.0</b></span>
+          </div>
+          <div class="version-compare">
+            <article class="version-card"><div><span class="version-tag">历史基线</span><h2>V1.0</h2><p>2026-11-30 目录快照</p></div><dl><div><dt>数据表</dt><dd>4</dd></div><div><dt>字段</dt><dd>17</dd></div><div><dt>质量规则</dt><dd>8</dd></div></dl></article>
+            <div class="version-arrow"><svg class="icon"><use href="#i-arrow"/></svg><span>结构演进</span></div>
+            <article class="version-card version-card--current"><div><span class="version-tag">当前版本</span><h2>V2.0</h2><p>2026-12-07 目录快照</p></div><dl><div><dt>数据表</dt><dd>5</dd></div><div><dt>字段</dt><dd>21</dd></div><div><dt>质量规则</dt><dd>10</dd></div></dl></article>
+          </div>
+          <div class="change-summary-grid">
+            <div><span class="change-icon">+1</span><p>新增数据表<small>t_refund</small></p></div>
+            <div><span class="change-icon">+4</span><p>新增字段<small>退款事实表字段</small></p></div>
+            <div><span class="change-icon">+2</span><p>新增规则<small>一致性与及时性</small></p></div>
+            <div><span class="change-icon change-icon--neutral">0</span><p>修改既有字段<small>原定义保持不变</small></p></div>
+          </div>
+          <div class="changes-layout">
+            <article class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">ASSET CHANGES</p><h2>资产结构变更</h2></div><span class="badge badge--added">新增</span></div>
+              <div class="change-detail">
+                <div class="change-table-title"><span class="table-symbol"><svg class="icon"><use href="#i-table"/></svg></span><div><h3>退款事实表 <code>t_refund</code></h3><p>交易域 · DWD · 1,860 行合成记录</p></div></div>
+                <p class="change-description">V2 引入退款事实，补充订单后续履约视角；既有 4 张表及 17 个字段未修改。</p>
+                <div class="new-field-grid"><div><code>refund_id</code><span>STRING · 退款单标识</span></div><div><code>order_id</code><span>STRING · 关联原订单</span></div><div><code>refund_amount</code><span>DECIMAL(12,2) · 退款金额</span></div><div><code>refund_time</code><span>TIMESTAMP · 退款时间</span></div></div>
+                <a class="section-link" href="#dictionary?table=t_refund">查看新表数据字典<svg class="icon"><use href="#i-arrow"/></svg></a>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><p class="eyebrow">RULE & LINEAGE</p><h2>规则与血缘变更</h2></div><span class="badge badge--added">2 条新规则</span></div>
+              <div class="rule-change-list">
+                <div><span class="rule-number">R-009</span><div><h3>退款金额不超过原订单金额</h3><p>t_refund.refund_amount · 一致性</p></div><span class="status-badge status-badge--failed">异常 2</span></div>
+                <div><span class="rule-number">R-010</span><div><h3>退款时间字段及时更新</h3><p>t_refund.refund_time · 及时性</p></div><span class="status-badge status-badge--passed">通过</span></div>
+              </div>
+              <div class="lineage-change-note"><svg class="icon"><use href="#i-lineage"/></svg><div><h3>新增退款血缘路径</h3><p><code>src_refund_stream</code> → <code>t_refund</code> → <code>t_order</code></p></div></div>
+              <a class="button button--ghost button--full" href="#lineage">在 V2 血缘中查看</a>
+            </article>
+          </div>
+        </section>
+      </main>
+      <footer class="app-footer"><span>数脉 DATA PULSE · 期末题目 A 公开功能演示</span><span>独立合成数据，仅用于功能演示</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

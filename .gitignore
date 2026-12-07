@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+analysis_src/01_数据/90_原始数据/
+analysis_src/01_数据/91_变更数据/
+analysis_src/01_数据/清洗后数据/
+analysis_src/02_分析/中间结果/
+analysis_src/02_分析/*.csv
+analysis_src/02_分析/*.xlsx
+analysis_src/03_应用/
+analysis_src/04_报告/
+analysis_src/05_演示/
+analysis_src/06_过程/

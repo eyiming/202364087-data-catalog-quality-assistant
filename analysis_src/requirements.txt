@@ -1,0 +1,8 @@
+pandas>=1.5
+numpy>=1.23
+matplotlib>=3.6
+openpyxl>=3.0
+Pillow>=9.0
+python-docx>=0.8.11
+playwright>=1.30
+PyMuPDF>=1.21
