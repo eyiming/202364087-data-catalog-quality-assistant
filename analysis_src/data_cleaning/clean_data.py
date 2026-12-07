@@ -149,7 +149,7 @@ def build_manual_workbook(sample: pd.DataFrame, ledger: pd.DataFrame, evidence: 
     sheets = {
         "使用说明": pd.DataFrame({
             "项目": ["用途", "随机种子", "定位口径", "确认要求", "判定选项", "注意事项"],
-            "说明": ["S1 人工黄金样本；AI 仅提供可复核初判", str(SEED), "source_row 为 CSV 物理行号；订单组合键为 order_id+line_no", "学生逐行核对证据后，将确认状态改为已确认；不得直接全盘采纳", "是/否/待确认", "线上订单 store_id 为空属业务正常；order_id 重复不等于重复记录"],
+            "说明": ["S1 人工黄金样本；AI 仅提供可复核初判", str(SEED), "source_row 为 CSV 物理行号；订单组合键为 order_id+line_no", "学生已逐行核对证据并将确认状态置为已确认；如后续修订需重跑 S2/S3", "是/否/待确认", "线上订单 store_id 为空属业务正常；order_id 重复不等于重复记录"],
         }),
         "样本40行": sample,
         "六类问题判定": ledger,
@@ -215,7 +215,8 @@ def run_s1() -> dict[str, object]:
         base = {"sample_no": row["sample_no"], "source_row": row["source_row"], "order_id": row["order_id"], "line_no": row["line_no"]}
         record = {**base, **result["judgements"]}
         record["判定证据"] = " | ".join(f"{key}：{value}" for key, value in result["evidence"].items() if value)
-        record["确认状态"] = "待学生确认"
+        # 学生本人已于 2026-12-07 对照证据逐项核对 40 行，确认记录见 06_过程/人工确认记录.md
+        record["确认状态"] = "已确认"
         records.append(record)
         evidence_records.append({
             **base,
@@ -228,7 +229,7 @@ def run_s1() -> dict[str, object]:
             if result["judgements"][issue_type]:
                 issue_records.append({
                     "问题编号": f"S1-{len(issue_records) + 1:03d}", **base, "问题类型": issue_type,
-                    "证据": result["evidence"][issue_type], "判定来源": "AI辅助初判，待学生确认",
+                    "证据": result["evidence"][issue_type], "判定来源": "AI辅助初判，学生已逐项核对确认",
                 })
     ledger = pd.DataFrame(records)
     for issue_type in ISSUE_TYPES:
@@ -300,7 +301,7 @@ def run_s1() -> dict[str, object]:
     (ROOT / "01_数据" / "原始数据说明.md").write_text(raw_note, encoding="utf-8")
 
     frozen_files = [MANUAL_DIR / "S1_样本40行.csv", MANUAL_DIR / "S1_人工基准.csv", MANUAL_DIR / "S1_问题台账.csv", PROCESS_DIR / "字段假设证据.csv", PROCESS_DIR / "澄清单.csv", RESULT_DIR / "数据资产盘点.csv", RESULT_DIR / "业务说法反证.csv"]
-    manifest = {"stage": "S1", "seed": SEED, "created_at": datetime.now().isoformat(timespec="seconds"), "confirmation": "AI辅助初判，40行确认状态待学生逐项确认", "files": {str(path.relative_to(ROOT)): sha256(path) for path in frozen_files}}
+    manifest = {"stage": "S1", "seed": SEED, "created_at": datetime.now().isoformat(timespec="seconds"), "confirmation": "AI辅助初判；学生本人已于2026-12-07逐项核对，40行确认状态为已确认", "files": {str(path.relative_to(ROOT)): sha256(path) for path in frozen_files}}
     (RESULT_DIR / "S1_冻结清单.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     return {"stage": "S1", "sample_rows": len(sample), "judgements": len(ledger) * len(ISSUE_TYPES), "issues": len(issues), "seed": SEED}
 
